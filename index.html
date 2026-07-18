@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive DevStudio Dashboard</title>
+  <!-- Load Tailwind CSS v4 via official CDN CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+
+  <!-- 1. MOBILE OVERLAY (Hidden by default via 'hidden') -->
+  <div id="mobile-overlay" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-sm md:hidden"></div>
+
+  <!-- 2. SIDEBAR DRAWER -->
+  <!-- -translate-x-full hides it on mobile, md:translate-x-0 keeps it visible on desktop -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full border-r border-slate-800 bg-slate-900 p-6 transition-transform duration-300 md:translate-x-0 md:block">
+    <!-- Sidebar Header & Close Button -->
+    <div class="flex h-8 items-center justify-between px-2">
+      <span class="text-xl font-bold tracking-wider text-cyan-400">⚡ DevStudio</span>
+      <button id="close-menu-btn" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white md:hidden">
+        ✕
+      </button>
+    </div>
+
+    <!-- Navigation Items -->
+    <nav class="mt-8 space-y-1">
+      <a href="#" class="flex items-center rounded-xl bg-cyan-500/10 px-4 py-3 font-medium text-cyan-400 transition-colors">Dashboard</a>
+      <a href="#" class="flex items-center rounded-xl px-4 py-3 font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white">Analytics</a>
+      <a href="#" class="flex items-center rounded-xl px-4 py-3 font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white">Customers</a>
+      <a href="#" class="flex items-center rounded-xl px-4 py-3 font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white">Settings</a>
+    </nav>
+  </aside>
+
+  <!-- 3. MAIN CONTENT WRAPPER -->
+  <div class="md:pl-64">
+    
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-10 flex h-16 w-full items-center justify-between border-b border-slate-800 bg-slate-900/80 px-4 backdrop-blur-md sm:px-6">
+      <div class="flex items-center gap-3">
+        <!-- Open Menu Drawer Trigger -->
+        <button id="open-menu-btn" class="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white md:hidden" aria-label="Open Menu">
+          ☰
+        </button>
+        <h2 class="text-base font-semibold text-white sm:text-lg">Overview</h2>
+      </div>
+      
+      <div>
+        <div class="h-8 w-8 rounded-full bg-cyan-500 text-center leading-8 font-bold text-slate-900 text-sm">
+          U
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY CONTENT -->
+    <main class="mx-auto max-w-7xl p-4 space-y-4 sm:p-6 sm:space-y-6">
+      
+      <!-- STAT CARDS GRID -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        
+        <!-- Card 1 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-sm transition-all hover:border-slate-700">
+          <p class="text-sm font-medium text-slate-400">Total Revenue</p>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-3xl font-semibold tracking-tight text-white">$48,259.50</span>
+            <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-400">↑ 12.5%</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-sm transition-all hover:border-slate-700">
+          <p class="text-sm font-medium text-slate-400">Active Subscriptions</p>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-3xl font-semibold tracking-tight text-white">1,240</span>
+            <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-400">↑ 4.1%</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-sm transition-all hover:border-slate-700">
+          <p class="text-sm font-medium text-slate-400">Churn Rate</p>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-3xl font-semibold tracking-tight text-white">2.1%</span>
+            <span class="inline-flex items-center rounded-full bg-rose-500/10 px-2 py-0.5 text-xs font-medium text-rose-400">↓ 0.8%</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VISUALIZER BOX -->
+      <div class="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-900 p-6 text-center text-sm text-slate-500">
+        Main content visualizer area (Adapts automatically to viewports)
+      </div>
+
+    </main>
+  </div>
+
+  <!-- INTERACTIVE MOBILE DRAWER SCRIPT -->
+  <script>
+    const openBtn = document.getElementById('open-menu-btn');
+    const closeBtn = document.getElementById('close-menu-btn');
+    const overlay = document.getElementById('mobile-overlay');
+    const sidebar = document.getElementById('sidebar');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    }
+
+    openBtn.addEventListener('click', openSidebar);
+    closeBtn.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+  </script>
+</body>
+</html>
